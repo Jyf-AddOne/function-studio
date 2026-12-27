@@ -30,6 +30,8 @@
 
 所有网站文件位于仓库根目录。GitHub Pages 设置为 `Deploy from a branch`，选择 `main` 分支的 `/(root)`。`.nojekyll` 禁用 Jekyll 处理。文件使用相对路径，可在项目子路径下运行。
 
+编辑 `index.source.html`、CSS 或 JavaScript 源文件后，运行 `node build.mjs`，再发布生成的 `index.html`。构建无需第三方依赖，会将所有应用脚本和样式合并到 HTML 中，避免运行时分文件加载和缓存版本混用。页面包含启动状态、失败提示和原生重新加载链接。源码模块仍保留在仓库，供维护与测试使用。
+
 本地可使用任意静态 HTTP 服务器打开此目录；JavaScript 模块需要通过 HTTP / HTTPS 访问。
 
 本站不需要 API 密钥、数据库或用户登录。所有绘图操作和图片导出在浏览器内进行，分享内容保存在链接的片段中，不会同步后续编辑。
