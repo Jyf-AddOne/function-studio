@@ -1,5 +1,5 @@
-import {compile,validateDomain} from './math.mjs?v=2';
-import {featuresFor,formatMath,formatNumber} from './analysis.mjs?v=2';
+import {compile,validateDomain} from './math.mjs?v=3';
+import {featuresFor,formatMath,formatNumber} from './analysis.mjs?v=3';
 export const escapeXML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const fmt=n=>Math.abs(n)<1e-10?'0':Number(n.toPrecision(6)).toString();
 function stepFor(span,pixels){const raw=span/Math.max(2,pixels/75),p=10**Math.floor(Math.log10(raw)),n=raw/p;return(n<=1?1:n<=2?2:n<=5?5:10)*p;}

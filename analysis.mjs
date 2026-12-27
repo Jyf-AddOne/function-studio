@@ -1,4 +1,4 @@
-import {compile,evaluateAST,validateDomain} from './math.mjs?v=2';
+import {compile,evaluateAST,validateDomain} from './math.mjs?v=3';
 const close=(a,b,tol=1e-9)=>Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b));
 export function formatNumber(x){if(Math.abs(x)<1e-10)return '0';return Number(x.toPrecision(7)).toString();}
 export function formatMath(x){if(Math.abs(x)<1e-10)return '0';for(let d=1;d<=24;d++){const n=Math.round(x/Math.PI*d);if(n!==0&&Math.abs(n)<=100&&close(x,n*Math.PI/d,1e-10))return `${n===1?'':n===-1?'-':n}π${d===1?'':'/'+d}`;}return formatNumber(x);}

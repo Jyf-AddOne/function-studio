@@ -1,0 +1,4 @@
+import {test} from'node:test';import assert from'node:assert/strict';import{periodView}from'../range.mjs';
+const previous={xmin:-6,xmax:6,ymin:-4,ymax:6};
+test('只选择周期数即可获得以 0 为中心的范围',()=>{for(const count of[.5,1,2,3,4,10]){const v=periodView(2*Math.PI,count,previous,{autoY:false});assert.ok(Math.abs(v.xmin+Math.PI*count)<1e-12);assert.equal(v.xmax,-v.xmin);assert.equal(v.ymin,-4);assert.equal(v.ymax,6);}assert.throws(()=>periodView(0,2,previous));assert.throws(()=>periodView(1,0,previous));assert.throws(()=>periodView(1,101,previous));});
+test('y 轴自动适配有界函数，且不会被 tan 渐近线拉到无限',()=>{let v=periodView(2*Math.PI,2,previous,{fn:Math.sin});assert.ok(v.ymin<-1&&v.ymin>-1.5);assert.ok(v.ymax>1&&v.ymax<1.5);v=periodView(Math.PI,3,previous,{fn:Math.tan});assert.ok(Number.isFinite(v.ymin)&&Number.isFinite(v.ymax));assert.ok(Math.abs(v.ymax)<100);v=periodView(2*Math.PI,2,previous,{fn:x=>3*Math.sin(x)+8});assert.ok(v.ymin<5&&v.ymax>11);});

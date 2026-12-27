@@ -1,7 +1,7 @@
 // A bounded expression parser. User input is never executed as JavaScript.
 const functions = {sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp,floor:Math.floor,ceil:Math.ceil};
 export function parseExpression(source) {
-  let text=String(source).trim().replace(/^(?:y|f\(x\))\s*=/i,'').replace(/π/g,'pi').replace(/×|·/g,'*').replace(/÷/g,'/').replace(/−|–/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/（/g,'(').replace(/）/g,')').replace(/\*\*/g,'^');
+  let text=String(source).trim().replace(/^(?:y|f\(x\))\s*=/i,'').replace(/[πΠ]/g,'pi').replace(/×|·/g,'*').replace(/÷/g,'/').replace(/−|–/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/（/g,'(').replace(/）/g,')').replace(/\*\*/g,'^');
   if(!text) throw Error('请输入函数表达式');
   if(text.length>250) throw Error('表达式过长，请控制在 250 个字符内');
   const tokens=[]; let i=0;
